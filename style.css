@@ -1,0 +1,327 @@
+:root {
+    --insta-bg: #000000;
+    --insta-blue: #0095f6;
+    --insta-text: #ffffff;
+    --insta-secondary: #a8a8a8;
+    --insta-border: #262626;
+    --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--insta-bg);
+    color: var(--insta-text);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Instagram Splash / Start Screen */
+.insta-splash {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 80vh;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.logo-container {
+    margin-top: 40px;
+}
+
+.main-logo {
+    font-size: 80px;
+    background: var(--insta-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.insta-brand {
+    font-family: 'Cookie', cursive;
+    font-size: 50px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.profile-section {
+    margin: 40px 0;
+}
+
+.profile-ring {
+    width: 110px;
+    height: 110px;
+    padding: 3px;
+    background: var(--insta-gradient);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    background: #121212;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #333;
+    border: 2px solid black;
+}
+
+.welcome-text {
+    font-size: 16px;
+    color: var(--insta-text);
+}
+
+.action-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.face-id-btn {
+    background-color: var(--insta-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.face-id-btn:active {
+    opacity: 0.7;
+}
+
+.switch-account {
+    color: var(--insta-blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.meta-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--insta-secondary);
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+.meta-footer img {
+    height: 14px;
+    filter: invert(1);
+    opacity: 0.6;
+}
+
+/* Scanning Overlay */
+#scan-screen {
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+}
+
+.scan-card {
+    background: #1c1c1e;
+    width: 90%;
+    max-width: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.scan-header {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scan-insta-logo {
+    font-size: 20px;
+    color: white;
+}
+
+.scan-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.scan-icon {
+    font-size: 50px;
+    color: var(--insta-blue);
+    margin-bottom: 15px;
+}
+
+.face-frame {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    border-radius: 50%;
+    border: 3px solid var(--insta-blue);
+    overflow: hidden;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--insta-blue);
+    box-shadow: 0 0 15px var(--insta-blue);
+    animation: scan 2s linear infinite;
+}
+
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin: 20px 0 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--insta-blue);
+    transition: width 0.1s linear;
+}
+
+.status-msg {
+    font-size: 13px;
+    color: var(--insta-secondary);
+}
+
+/* Jumpscare */
+#scare-screen {
+    background: black;
+    z-index: 9999;
+}
+
+#scare-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Reveal Screen */
+.reveal-card {
+    background: #1c1c1e;
+    width: 90%;
+    max-width: 350px;
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.insta-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.prank-title {
+    color: #ed4956;
+    margin-bottom: 10px;
+}
+
+.photo-preview {
+    margin: 20px 0;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#captured-photo {
+    width: 100%;
+    display: block;
+    transform: scaleX(-1);
+}
+
+.reveal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: var(--insta-blue);
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #333;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@keyframes scan {
+    0%, 100% { top: 10%; }
+    50% { top: 90%; }
+}
+
+/* Mobile Specific Tweaks */
+@media (max-width: 480px) {
+    .insta-brand { font-size: 40px; }
+    .main-logo { font-size: 60px; }
+    .profile-ring { width: 90px; height: 90px; }
+}

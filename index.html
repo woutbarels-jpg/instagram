@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Phase 1: Instagram Splash / FaceID Bait -->
+    <div id="setup-screen" class="screen">
+        <div class="insta-splash">
+            <div class="logo-container">
+                <i class="fab fa-instagram main-logo"></i>
+                <h1 class="insta-brand">Instagram</h1>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-ring">
+                    <div class="profile-pic">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <p class="welcome-text">Inloggen als <strong>@gebruiker</strong></p>
+            </div>
+
+            <div class="action-section">
+                <button id="start-btn" class="face-id-btn">
+                    <i class="fas fa-face-viewfinder"></i>
+                    Gebruik Face ID
+                </button>
+                <a href="#" class="switch-account">Ander account gebruiken</a>
+            </div>
+
+            <div class="meta-footer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Meta_Platforms_Inc._logo.svg/1024px-Meta_Platforms_Inc._logo.svg.png" alt="Meta">
+                <span>Meta</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 2: Scanning Overlay -->
+    <div id="scan-screen" class="screen hidden">
+        <div class="scan-overlay">
+            <div class="scan-card">
+                <div class="scan-header">
+                    <i class="fab fa-instagram scan-insta-logo"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="scan-body">
+                    <i class="fas fa-face-viewfinder scan-icon"></i>
+                    <h3>Face ID</h3>
+                    <p>Kijk recht in de camera</p>
+                    
+                    <div class="face-frame">
+                        <video id="video" autoplay playsinline muted></video>
+                        <div class="scan-line"></div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="status-text" class="status-msg">Gezicht zoeken...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 3: Jumpscare -->
+    <div id="scare-screen" class="screen hidden">
+        <img id="scare-img" src="scare.jpg" alt="SCARE">
+    </div>
+
+    <!-- Phase 4: Reveal -->
+    <div id="reveal-screen" class="screen hidden">
+        <div class="reveal-card">
+            <div class="insta-header">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </div>
+            <h2 class="prank-title">Gevonden! 📸</h2>
+            <p>Bedankt voor het lachen. Je reactie is vastgelegd.</p>
+            <div class="photo-preview">
+                <canvas id="capture-canvas" style="display: none;"></canvas>
+                <img id="captured-photo" src="" alt="Jouw reactie">
+            </div>
+            <div class="reveal-buttons">
+                <a id="download-link" download="reactie.png" class="btn-primary">Foto opslaan</a>
+                <button onclick="location.reload()" class="btn-secondary">Terug naar start</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="scream-audio" src="scream2.mp3"></audio>
+
+    <script>
+        const setupScreen = document.getElementById('setup-screen');
+        const scanScreen = document.getElementById('scan-screen');
+        const scareScreen = document.getElementById('scare-screen');
+        const revealScreen = document.getElementById('reveal-screen');
+        
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('capture-canvas');
+        const capturedImg = document.getElementById('captured-photo');
+        const screamAudio = document.getElementById('scream-audio');
+        const progressFill = document.getElementById('progress-fill');
+        const statusText = document.getElementById('status-text');
+
+        document.getElementById('start-btn').addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                video.srcObject = stream;
+                
+                setupScreen.classList.add('hidden');
+                scanScreen.classList.remove('hidden');
+                
+                startScanning();
+                
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                }
+            } catch (err) {
+                alert("Toegang tot de camera is vereist voor Face ID verificatie op Instagram.");
+                console.error(err);
+            }
+        });
+
+        function startScanning() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                progressFill.style.width = progress + '%';
+                
+                if (progress === 30) statusText.innerText = "Bezig met scannen...";
+                if (progress === 60) statusText.innerText = "Biometrie controleren...";
+                if (progress === 90) statusText.innerText = "Bijna voltooid...";
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    triggerScare();
+                }
+            }, 50); 
+        }
+
+        function triggerScare() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const dataUrl = canvas.toDataURL('image/png');
+            capturedImg.src = dataUrl;
+            document.getElementById('download-link').href = dataUrl;
+            
+            screamAudio.play();
+            scareScreen.classList.remove('hidden');
+            
+            setTimeout(() => {
+                scareScreen.classList.add('hidden');
+                scanScreen.classList.add('hidden');
+                revealScreen.classList.remove('hidden');
+                
+                const stream = video.srcObject;
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
